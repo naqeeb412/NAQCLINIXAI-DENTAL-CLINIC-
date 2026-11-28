@@ -9,47 +9,42 @@ function renderPost(post, currentUser) {
     const isAuthor = currentUser && currentUser.uid === post.authorId;
     
     return `
-        <div class="panel" style="margin-bottom:15px; padding:15px;">
-            <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
-                <img src="${post.authorAvatar || 'default-avatar.png'}" style="width:40px; height:40px; border-radius:50%; object-fit:cover;">
-                <div>
-                    <b style="color:var(--gold);">${post.authorName || 'مستخدم'}</b>
-                    <div style="font-size:10px; color:var(--muted);">${post.date || 'الآن'}</div>
+        <div class="post-card">
+            <div class="post-header">
+                <img src="${post.authorAvatar || 'https://ui-avatars.com/api/?name=User&background=1877f2&color=fff'}" alt="${post.authorName}" />
+                <div class="post-author-info">
+                    <h4>${post.authorName || 'مستخدم'} <span class="post-category">منشور عام</span></h4>
+                    <div class="post-title">${post.date || 'الآن'}</div>
                 </div>
             </div>
             
-            <p style="margin-bottom:10px;">${post.content}</p>
-            ${post.image ? `<img src="${post.image}" style="width:100%; border-radius:10px; margin-bottom:10px;">` : ''}
+            <div class="post-content">${post.content}</div>
+            ${post.image ? `<img src="${post.image}" class="post-image" alt="صورة" />` : ''}
             
-            <!-- أزرار التفاعل -->
-            <div style="display:flex; gap:10px; border-top:1px solid var(--bd); padding-top:10px; margin-top:10px; flex-wrap:wrap; font-size:11px;">
-                <button class="btn-outline" onclick="toggleLike('${post.id}', 'like')" style="flex:1; border:none; background:transparent; color:var(--muted);">
-                    👍 إعجاب (${post.likes || 0})
-                </button>
-                <button class="btn-outline" onclick="toggleLike('${post.id}', 'dislike')" style="flex:1; border:none; background:transparent; color:var(--muted);">
-                    👎 عدم إعجاب (${post.dislikes || 0})
-                </button>
-                <button class="btn-outline" onclick="viewUserProfile('${post.authorId}')" style="flex:1; border:none; background:transparent; color:var(--gold);">
-                    👁️ الملف
-                </button>
+            <div class="post-stats">
+                <span><i class="fas fa-thumbs-up" style="color: #1877f2;"></i> ${post.likes || 0}</span>
+                <span><i class="fas fa-comment"></i> ${post.comments || 0}</span>
+            </div>
+            
+            <div class="post-actions">
+                <button onclick="toggleLike('${post.id}', 'like')"><i class="far fa-thumbs-up"></i> إعجاب</button>
+                <button onclick="document.getElementById('comments-${post.id}').style.display = document.getElementById('comments-${post.id}').style.display === 'none' ? 'block' : 'none'"><i class="far fa-comment"></i> تعليق</button>
                 ${!isAuthor ? `
-                <button class="btn-outline" onclick="sendFriendRequest('${post.authorId}')" style="flex:1; border:none; background:transparent; color:var(--gold);">
-                    ➕ صديق
-                </button>` : ''}
+                <button onclick="sendFriendRequest('${post.authorId}')"><i class="fas fa-user-plus"></i> صديق</button>
+                ` : ''}
+                <button onclick="viewUserProfile('${post.authorId}')"><i class="fas fa-eye"></i> الملف</button>
             </div>
             
-            <!-- صندوق التعليقات -->
-            <div style="margin-top:10px;">
-                <div style="display:flex; gap:5px;">
-                    <input type="text" id="commentInput-${post.id}" placeholder="اكتب تعليقاً..." style="flex:1; padding:8px; border-radius:8px; border:1px solid var(--bd); background:var(--card2); color:#fff; font-size:12px;">
-                    <button class="btn-save" onclick="submitComment('${post.id}', document.getElementById('commentInput-${post.id}'))" style="padding:8px 12px; font-size:12px;">نشر</button>
+            <!-- قسم التعليقات (مخفي افتراضياً) -->
+            <div class="comments-section" id="comments-${post.id}" style="display:none;">
+                <div class="comment-input-area">
+                    <input type="text" id="commentInput-${post.id}" placeholder="اكتب تعليقاً..." />
+                    <button onclick="submitComment('${post.id}', document.getElementById('commentInput-${post.id}'))">نشر</button>
                 </div>
-                <div id="commentsList-${post.id}" style="margin-top:8px; padding-right:10px; font-size:12px;"></div>
             </div>
         </div>
     `;
 }
-
 // ==========================================
 // 2. أكواد Dentbook (المنشورات، الإعجاب، التعليق)
 // ==========================================
