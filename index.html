@@ -241,7 +241,45 @@ canvas{max-width:100%;border-radius:12px;background:#000;display:block;margin:0 
     <div class="hello">مرحباً، <b id="userName">—</b></div>
     <div class="spacer"></div>
     <span class="chip" id="clinicInfo" style="font-size:.75rem">جاري التحميل...</span>
+<!-- قسم الإعدادات (Settings) -->
+<div class="sec" id="sec-settings">
+  <div class="panel" data-owner-only="true">
+    <h2>⚙️ الإعدادات والخصوصية (للمالك فقط)</h2>
+<label>🔑 مفتاح Gemini API (للتحليل الذكي)</label>
+    
+    <!-- حقل مفتاح Gemini -->
+    <div class="f" style="margin-bottom: 20px;">
+      <label>🔑 مفتاح Gemini API (للتحليل الذكي)</label>
+      <input type="password" id="geminiApiKey" placeholder="أدخل مفتاح Gemini هنا..." style="margin-bottom: 8px;">
+      <div style="display:flex; gap:8px;">
+        <button class="btn-save" onclick="saveApiKeys()" style="flex:1;">💾 حفظ المفتاح</button>
+        <button class="btn-outline" onclick="testGeminiKey()" style="flex:1;">🔍 اختبار المفتاح</button>
+      </div>
+    </div>
+
+    <!-- حقل مفتاح Replicate -->
+    <div class="f" style="margin-bottom: 20px;">
+      <label>🔑 مفتاح Replicate API (لتوليد الصور)</label>
+      <input type="password" id="replicateApiKey" placeholder="أدخل مفتاح Replicate هنا..." style="margin-bottom: 8px;">
+      <div style="display:flex; gap:8px;">
+        <button class="btn-save" onclick="saveApiKeys()" style="flex:1;">💾 حفظ المفتاح</button>
+        <button class="btn-outline" onclick="testReplicateKey()" style="flex:1;">🔍 اختبار المفتاح</button>
+      </div>
+    </div>
+
+    <hr style="border-color:var(--bd); margin:20px 0;">
+    
+    <!-- إعدادات الخصوصية -->
+    <div class="f">
+      <label>🔒 إعدادات الخصوصية العامة</label>
+      <label style="display:block; margin:8px 0;"><input type="checkbox" id="privacyEmail"> عرض بريدي</label>
+      <label style="display:block; margin:8px 0;"><input type="checkbox" id="privacyPhone"> عرض هاتفي</label>
+      <label style="display:block; margin:8px 0;"><input type="checkbox" id="privacyFriends" checked> السماح بالصداقة</label>
+    </div>
+    
+    <button class="btn-save" onclick="savePrivacySettings()" style="width:100%; margin-top:15px">💾 حفظ الخصوصية</button>
   </div>
+</div>
 
   <div class="sec active" id="sec-dashboard">
     <div class="panel">
@@ -838,28 +876,63 @@ canvas{max-width:100%;border-radius:12px;background:#000;display:block;margin:0 
     </div>
   </div>
 
-  <div class="sec" id="sec-dentbook">
-    <div class="panel">
-      <h2>📖 Dentbook</h2>
-      <div style="background:rgba(0,0,0,.2);padding:12px;border-radius:10px;margin-bottom:12px">
-        <textarea id="postInput" rows="2" placeholder="ماذا تفكر؟" style="width:100%;background:transparent;border:none;color:var(--txt);resize:none"></textarea>
-        <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;align-items:center">
-          <label class="btn-outline" style="cursor:pointer;flex:0;padding:6px 12px;font-size:.75rem">📷 صورة <input type="file" id="postImageInput" accept="image/*" style="display:none" onchange="handlePostImage(event)"></label>
-          <button class="btn-save" style="flex:0;padding:6px 20px;font-size:.75rem" onclick="createPost()">📤 نشر</button>
-          <span id="postImagePreview" style="color:var(--ok);font-size:.7rem;display:none">✅ تم اختيار الصورة</span>
+
+<!-- قسم DentChat (مرة واحدة فقط) -->
+<div class="sec" id="sec-dentchat">
+  <div class="panel" style="display:flex; height: 500px; padding:0; overflow:hidden;">
+    <!-- قائمة جهات الاتصال (الأصدقاء) -->
+    <div style="width: 30%; border-left: 1px solid var(--bd); background: rgba(0,0,0,0.2); overflow-y:auto;">
+      <h3 style="padding:15px; font-size:14px; color:var(--gold); border-bottom:1px solid var(--bd);">👥 الأصدقاء</h3>
+      <div id="chatFriendsList" style="padding:10px;">
+        <div class="friend-item" onclick="openPrivateChat('user_id_123', 'د. أحمد')" style="padding:10px; cursor:pointer; border-bottom:1px solid var(--bd);">
+          <b>د. أحمد</b>
         </div>
       </div>
-      <div id="postsList"></div>
+    </div>
+    <!-- منطقة المحادثة -->
+    <div style="flex:1; display:flex; flex-direction:column;">
+      <div style="padding:15px; border-bottom:1px solid var(--bd); background:var(--card);">
+        <b id="chatWithName" style="color:var(--gold);">اختر صديقاً للمحادثة</b>
+      </div>
+      <div id="privateChatBody" style="flex:1; padding:15px; overflow-y:auto; display:flex; flex-direction:column; gap:10px;">
+        <div style="text-align:center; color:var(--muted); font-size:12px; margin-top:50px;">لا توجد رسائل بعد</div>
+      </div>
+      <div style="padding:10px; background:var(--card); display:flex; gap:5px;">
+        <input id="privateChatInput" placeholder="اكتب رسالتك..." style="flex:1; padding:10px; border-radius:10px; border:1px solid var(--bd); background:var(--card2); color:#fff;" disabled>
+        <button class="btn-save" onclick="sendPrivateMessage()" disabled id="btnSendPrivate">📤</button>
+      </div>
     </div>
   </div>
+</div>
+        <!-- قائمة جهات الاتصال (الأصدقاء) -->
+        <div style="width: 30%; border-left: 1px solid var(--bd); background: rgba(0,0,0,0.2); overflow-y:auto;">
+            <h3 style="padding:15px; font-size:14px; color:var(--gold); border-bottom:1px solid var(--bd);">👥 الأصدقاء</h3>
+            <div id="chatFriendsList" style="padding:10px;">
+                <!-- سيتم وضع الأصدقاء هنا برمجياً -->
+                <div class="friend-item" onclick="openPrivateChat('user_id_123', 'د. أحمد')" style="padding:10px; cursor:pointer; border-bottom:1px solid var(--bd);">
+                    <b>د. أحمد</b>
+                </div>
+            </div>
+        </div>
 
-  <div class="sec" id="sec-dentchat">
-    <div class="panel">
-      <h2>💬 DentChat</h2>
-      <div id="dentChatBody" style="background:rgba(0,0,0,.2);border-radius:10px;padding:10px;min-height:280px;max-height:400px;overflow-y:auto;margin-bottom:10px;display:flex;flex-direction:column;gap:6px"></div>
-      <div style="display:flex;gap:5px"><input id="dentChatInput" placeholder="اكتب رسالة..." onkeydown="if(event.key==='Enter')sendDentChat()"><button class="btn-save" onclick="sendDentChat()">📤</button></div>
+        <!-- منطقة المحادثة -->
+        <div style="flex:1; display:flex; flex-direction:column;">
+            <div style="padding:15px; border-bottom:1px solid var(--bd); background:var(--card);">
+                <b id="chatWithName" style="color:var(--gold);">اختر صديقاً للمحادثة</b>
+            </div>
+            
+            <div id="privateChatBody" style="flex:1; padding:15px; overflow-y:auto; display:flex; flex-direction:column; gap:10px;">
+                <!-- الرسائل ستظهر هنا -->
+                <div style="text-align:center; color:var(--muted); font-size:12px; margin-top:50px;">لا توجد رسائل بعد</div>
+            </div>
+            
+            <div style="padding:10px; background:var(--card); display:flex; gap:5px;">
+                <input id="privateChatInput" placeholder="اكتب رسالتك..." style="flex:1; padding:10px; border-radius:10px; border:1px solid var(--bd); background:var(--card2); color:#fff;" disabled>
+                <button class="btn-save" onclick="sendPrivateMessage()" disabled id="btnSendPrivate">📤</button>
+            </div>
+        </div>
     </div>
-  </div>
+</div>
 
   <div class="sec" id="sec-discussions">
     <div class="panel">
@@ -6677,6 +6750,22 @@ async function verifyOTP() {
     btn.disabled = false; btn.textContent = 'تأكيد الدخول';
   }
 }
+
+<script>
+    // 1. دالة إخفاء مفاتيح API وعناصر الإدارة عن غير المالك
+    function applyUserPermissions(userRole) {
+        const isOwner = (userRole === 'owner' || userRole === 'admin');
+
+        document.querySelectorAll('[data-owner-only="true"]').forEach(el => {
+            el.style.display = isOwner ? 'block' : 'none';
+        });
+
+        document.querySelectorAll('[data-admin="true"]').forEach(el => {
+            el.style.display = isOwner ? 'flex' : 'none'; 
+        });
+    }
+
 </script>
+<script src="app.js"></script>
 </body>
 </html>
